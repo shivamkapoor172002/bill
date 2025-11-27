@@ -1,12 +1,13 @@
 from flask import Flask, render_template, request, jsonify
 import pandas as pd
 from datetime import datetime
-from vercel_python_serverless import handler
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder="templates", static_folder="static")
 
-# Load CSV data
-df = pd.read_csv('data.csv')
+import os
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+CSV_PATH = os.path.join(BASE_DIR, "data.csv")
+df = pd.read_csv(CSV_PATH)
 
 # Convert Month names to numbers
 month_map = {
@@ -109,7 +110,6 @@ def print_bill(inward_id):
                            materials=materials,
                            total_value=total_value,
                            total_wages=total_wages)
-server = handler(app)
 
 
 @app.route('/api/get-bill-data', methods=['POST'])
